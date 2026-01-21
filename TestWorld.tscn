@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dqbrhuvykiqy1"]
+
+[ext_resource type="PackedScene" uid="uid://dmuujvujr0uyi" path="res://player.tscn" id="1_7c1qw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7c1qw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_i7llj"]
+sky_material = SubResource("ProceduralSkyMaterial_7c1qw")
+
+[sub_resource type="Environment" id="Environment_i7llj"]
+background_mode = 2
+sky = SubResource("Sky_i7llj")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_74u7v"]
+size = Vector3(10, 0.1, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cjeqb"]
+size = Vector2(10, 10)
+
+[node name="Node" type="Node" unique_id=1942375298]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1052189444]
+environment = SubResource("Environment_i7llj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1424190226]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1515531418 instance=ExtResource("1_7c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Ground_StaticBody3D" type="StaticBody3D" parent="." unique_id=149634630]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground_StaticBody3D" unique_id=633517670]
+shape = SubResource("BoxShape3D_74u7v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground_StaticBody3D" unique_id=539554040]
+mesh = SubResource("PlaneMesh_cjeqb")
+
+[node name="Marker3DPivot" type="Marker3D" parent="." unique_id=171127900]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Marker3DPivot" unique_id=1692499751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)

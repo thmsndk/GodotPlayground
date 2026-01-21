@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dmuujvujr0uyi"]
+
+[ext_resource type="Script" uid="uid://bj56pcowhu4dx" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1515531418]
+script = ExtResource("1_4flbx")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1105711987]
+
+[node name="Character" type="MeshInstance3D" parent="Pivot" unique_id=1996687988]
+mesh = SubResource("CapsuleMesh_sh265")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1994289680]
+shape = SubResource("CapsuleShape3D_4flbx")
